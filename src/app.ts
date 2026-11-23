@@ -1,6 +1,13 @@
 import express from "express"
 import cors from "cors"
 
+import attendanceRouter from "./modules/attendance/presentation/attendance.routes.js"
+import studentRouter from "./modules/student/presentation/student.routes.js"
+import courseRouter from "./modules/course/presentation/course.route.js"
+import { AppError } from "./shared/errors/app-error.js"
+import { errorHandler } from "./shared/middlewares/error-handler.js"
+
+
 const app = express()
 
 app.use(cors())
@@ -13,5 +20,15 @@ app.get("/api/health", (req, res)=>{
         message : "EduTrack API is running"
     })
 })
+
+app.use('/api/attendance', attendanceRouter)
+app.use("/api/students", studentRouter)
+app.use("/api/courses", courseRouter)
+
+app.use((req, res, next) => {
+  next(new AppError("Route not found", 404));
+});
+
+app.use(errorHandler);
 
 export default app
