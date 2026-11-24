@@ -69,6 +69,17 @@ export const errorHandler: ErrorRequestHandler = (
         return;
     }
 
+    if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === "P2003"
+    ) {
+        res.status(409).json({
+            success: false,
+            message: "Cannot delete this record because it is referenced by another record",
+        });
+        return;
+    }
+
     // Unexpected errors
     console.error(err);
 
