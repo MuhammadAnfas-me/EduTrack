@@ -6,7 +6,7 @@ import {
   UpdateCourseInput,
   CourseEntity,
 } from "../domain/course.repository.js";
-import { CourseReferenceRepository } from "../domain/course-reference.repository.impl.js";
+import { CourseReferenceRepository } from "../domain/course-reference.repository.js";
 
 export class PrismaCourseReferenceRepository
   implements CourseReferenceRepository

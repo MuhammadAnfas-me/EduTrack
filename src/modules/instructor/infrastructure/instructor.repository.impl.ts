@@ -5,7 +5,7 @@ import {
     UpdateInstructorInput,
     InstructorEntity,
     InstructorRepository
-} from "../domain/intructor.repository.js"
+} from "../domain/instructor.repository.js"
 
 export class PrismaInstructorRepository implements InstructorRepository{
     async create(data: CreateInstructorInput): Promise<InstructorEntity> {

@@ -27,22 +27,44 @@ const enrollmentService = new EnrollmentService(
 
 const enrollmentController = new EnrollmentController(enrollmentService);
 
+import { authenticate } from "../../../shared/middlewares/auth.middleware.js";
+import { authorize } from "../../../shared/middlewares/role.middlware.js";
+
 router.post(
   "/",
+  authenticate,
+  authorize('ADMIN'),
   validate(createEnrollmentSchema),
   enrollmentController.createEnrollment
 );
 
-router.get("/", enrollmentController.getAllEnrollments);
+router.get(
+  "/",
+  authenticate,
+  authorize('ADMIN','USER'),
+  enrollmentController.getAllEnrollments
+);
 
-router.get("/:id", enrollmentController.getEnrollmentById);
+router.get(
+  "/:id",
+  authenticate,
+  authorize('ADMIN','USER'),
+  enrollmentController.getEnrollmentById
+);
 
 router.put(
   "/:id",
+  authenticate,
+  authorize('ADMIN'),
   validate(updateEnrollmentSchema),
   enrollmentController.updateEnrollment
 );
 
-router.delete("/:id", enrollmentController.deleteEnrollment);
+router.delete(
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  enrollmentController.deleteEnrollment
+);
 
 export default router;

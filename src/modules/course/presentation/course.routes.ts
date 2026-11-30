@@ -1,6 +1,8 @@
 import { Router } from "express";
 
 import { PrismaCourseReferenceRepository } from "../infrastructure/course.repository.impl.js";
+import { authenticate } from "../../../shared/middlewares/auth.middleware.js";
+import { authorize } from "../../../shared/middlewares/role.middlware.js";
 import { PrismaCourseRepository } from "../infrastructure/course.repository.impl.js";
 import { CourseService } from "../application/course.service.js";
 import { CourseController } from "./course.controller.js";
@@ -21,14 +23,41 @@ const courseService = new CourseService(courseRepository, courseReferenceReposit
 const courseController = new CourseController(courseService)
 
 
-router.post("/", validate(createCourseSchema), courseController.createCourse);
+router.post(
+  "/",
+  authenticate,
+  authorize('ADMIN'),
+  validate(createCourseSchema),
+  courseController.createCourse
+);
 
-router.get("/", courseController.getAllCourses);
+router.get(
+  "/",
+  authenticate,
+  authorize('ADMIN','USER'),
+  courseController.getAllCourses
+);
 
-router.get("/:id", courseController.getCourseById);
+router.get(
+  "/:id",
+  authenticate,
+  authorize('ADMIN','USER'),
+  courseController.getCourseById
+);
 
-router.put("/:id", validate(updateCourseSchema), courseController.updateCourse);
+router.put(
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  validate(updateCourseSchema),
+  courseController.updateCourse
+);
 
-router.delete("/:id", courseController.deleteCourse);
+router.delete(
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  courseController.deleteCourse
+);
 
 export default router;

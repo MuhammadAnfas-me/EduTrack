@@ -1,66 +1,60 @@
-
 import { Router } from "express";
-
-import { SubmissionService } from "../application/submission.service.js";
-
-import { MongoSubmissionRepository } from "../infrastructure/submission.repository.impl.js";
-
-import { MongoSubmissionReferenceRepository } from "../infrastructure/submission-reference.repository.impl.js";
-
-import { SubmissionController } from "./submission.controller.js";
-
+import { authenticate } from "../../../shared/middlewares/auth.middleware.js";
+import { authorize } from "../../../shared/middlewares/role.middlware.js";
 import { validate } from "../../../shared/middlewares/validate.js";
-
-import {
-    createSubmissionSchema,
-    updateSubmissionSchema,
-} from "./submission.validation.js";
+import { createSubmissionSchema, updateSubmissionSchema } from "./submission.validation.js";
+import { SubmissionController } from "./submission.controller.js";
+import { SubmissionService } from "../application/submission.service.js";
+import { MongoSubmissionRepository } from "../infrastructure/submission.repository.impl.js";
+import { MongoSubmissionReferenceRepository } from "../infrastructure/submission-reference.repository.impl.js";
 
 const router = Router();
 
-// Repositories
 const submissionRepository = new MongoSubmissionRepository();
+const referenceRepository = new MongoSubmissionReferenceRepository();
+const submissionService = new SubmissionService(submissionRepository, referenceRepository);
+const submissionController = new SubmissionController(submissionService);
 
-const referenceRepository =
-    new MongoSubmissionReferenceRepository();
-
-// Service
-const submissionService = new SubmissionService(
-    submissionRepository,
-    referenceRepository
-);
-
-// Controller
-const submissionController = new SubmissionController(
-    submissionService
-);
-
-// Routes
+// CREATE (ADMIN only)
 router.post(
-    "/",
-    validate(createSubmissionSchema),
-    submissionController.createSubmission
+  "/",
+  authenticate,
+  authorize('ADMIN'),
+  validate(createSubmissionSchema),
+  submissionController.createSubmission
 );
 
+// READ ALL (ADMIN & USER)
 router.get(
-    "/",
-    submissionController.getAllSubmissions
+  "/",
+  authenticate,
+  authorize('ADMIN', 'USER'),
+  submissionController.getAllSubmissions
 );
 
+// READ ONE (ADMIN & USER)
 router.get(
-    "/:id",
-    submissionController.getSubmissionById
+  "/:id",
+  authenticate,
+  authorize('ADMIN', 'USER'),
+  submissionController.getSubmissionById
 );
 
+// UPDATE (ADMIN only)
 router.put(
-    "/:id",
-    validate(updateSubmissionSchema),
-    submissionController.updateSubmission
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  validate(updateSubmissionSchema),
+  submissionController.updateSubmission
 );
 
+// DELETE (ADMIN only)
 router.delete(
-    "/:id",
-    submissionController.deleteSubmission
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  submissionController.deleteSubmission
 );
 
 export default router;

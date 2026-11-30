@@ -31,7 +31,7 @@ export class StudentController {
         next: NextFunction
     ) => {
         try {
-            
+            const {startDate, endDate } = req.params
             const students = await this.studentService.getAllStudents()
             
             res.status(200).json({
@@ -69,7 +69,7 @@ export class StudentController {
         next : NextFunction    
     ) => {
         try {
-            const student = this.studentService.updateStudent(
+            const student = await this.studentService.updateStudent(
                 Number(req.params.id),
                 req.body
             )

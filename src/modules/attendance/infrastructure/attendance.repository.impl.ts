@@ -1,10 +1,10 @@
-import { Attendance } from "./attendence.model.js";
+import { Attendance } from "./attendance.model.js";
 
 import {
     AttendanceRepository,
     AttendanceEntity,
     CreateAttendenceInput
-} from "../domain/attendence.repository.js";
+} from "../domain/attendance.repository.js";
 
 export class MongoAttendenceRepositoy implements AttendanceRepository {
     async create(data: CreateAttendenceInput): Promise<AttendanceEntity> {

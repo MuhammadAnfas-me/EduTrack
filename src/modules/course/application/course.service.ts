@@ -4,7 +4,7 @@ import {
     UpdateCourseInput,
     CourseEntity,
 } from "../domain/course.repository.js";
-import { CourseReferenceRepository } from "../domain/course-reference.repository.impl.js";
+import { CourseReferenceRepository } from "../domain/course-reference.repository.js";
 import { AppError } from "../../../shared/errors/app-error.js";
 
 export class CourseService {

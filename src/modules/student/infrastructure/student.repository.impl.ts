@@ -10,12 +10,15 @@ import {
 export class PrismaStudentRepository implements StudentRepository{
     async create(data: CreateStudentInput): Promise<StudentEntity> {
         return await prisma.student.create({
-            data,
+            data
         })
     }
 
     async findAll(): Promise<StudentEntity[]> {
         return await prisma.student.findMany({
+            where : {
+                status : "active"
+            },
             orderBy : {
                 createdAt : "desc"
             }
@@ -48,8 +51,11 @@ export class PrismaStudentRepository implements StudentRepository{
             return null
         }
 
-        await prisma.student.delete({
-            where : {id}
+        await prisma.student.updateMany({
+            where : {id},
+            data : {
+                status : 'inactive'
+            }
         })
 
         return student

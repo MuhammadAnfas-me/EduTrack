@@ -5,11 +5,12 @@ import { swaggerSpec } from "./config/swagger.js"
 
 import attendanceRouter from "./modules/attendance/presentation/attendance.routes.js"
 import studentRouter from "./modules/student/presentation/student.routes.js"
-import courseRouter from "./modules/course/presentation/course.route.js"
+import courseRouter from "./modules/course/presentation/course.routes.js"
 import instructorRoute from "./modules/instructor/presentation/instructor.routes.js"
 import enrollmentRoutes from "./modules/enrollment/presentation/enrollment.routes.js";
 import assignmentRoutes from "./modules/assignment/presentation/assignment.routes.js";
 import submissionRoutes from "./modules/submission/presentation/submission.routes.js";
+import authRoutes from "./modules/user/presentation/auth.routes.js";
 import { AppError } from "./shared/errors/app-error.js"
 import { errorHandler } from "./shared/middlewares/error-handler.js"
 
@@ -35,6 +36,7 @@ app.use("/api/instructors", instructorRoute)
 app.use("/api/enrollments", enrollmentRoutes)
 app.use("/api/assignments", assignmentRoutes);
 app.use("/api/submissions", submissionRoutes);
+app.use("/api/auth", authRoutes);
 
 app.get("/api-docs.json", (req, res)=>{
     res.json(swaggerSpec)

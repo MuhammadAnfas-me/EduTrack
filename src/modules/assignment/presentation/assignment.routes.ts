@@ -1,49 +1,60 @@
-
 import { Router } from "express";
-
+import { authenticate } from "../../../shared/middlewares/auth.middleware.js";
+import { authorize } from "../../../shared/middlewares/role.middlware.js";
+import { validate } from "../../../shared/middlewares/validate.js";
+import { createAssignmentSchema, updateAssignmentSchema } from "./assignment.validation.js";
+import { AssignmentController } from "./assignment.controller.js";
 import { AssignmentService } from "../application/assignment.service.js";
 import { MongoAssignmentRepository } from "../infrastructure/assignment.repository.impl.js";
 import { PrismaAssignmentReferenceRepository } from "../infrastructure/assignment-reference.repository.impl.js";
-import { AssignmentController } from "./assignment.controller.js";
-
-import { validate } from "../../../shared/middlewares/validate.js";
-import {
-  createAssignmentSchema,
-  updateAssignmentSchema,
-} from "./assignment.validation.js";
 
 const router = Router();
 
-// Repositories
 const assignmentRepository = new MongoAssignmentRepository();
 const referenceRepository = new PrismaAssignmentReferenceRepository();
-
-// Service
-const assignmentService = new AssignmentService(
-  assignmentRepository,
-  referenceRepository
-);
-
-// Controller
+const assignmentService = new AssignmentService(assignmentRepository, referenceRepository);
 const assignmentController = new AssignmentController(assignmentService);
 
-// Routes
+// CREATE (ADMIN only)
 router.post(
   "/",
+  authenticate,
+  authorize('ADMIN'),
   validate(createAssignmentSchema),
   assignmentController.createAssignment
 );
 
-router.get("/", assignmentController.getAllAssignments);
+// READ ALL (ADMIN & USER)
+router.get(
+  "/",
+  authenticate,
+  authorize('ADMIN', 'USER'),
+  assignmentController.getAllAssignments
+);
 
-router.get("/:id", assignmentController.getAssignmentById);
+// READ ONE (ADMIN & USER)
+router.get(
+  "/:id",
+  authenticate,
+  authorize('ADMIN', 'USER'),
+  assignmentController.getAssignmentById
+);
 
+// UPDATE (ADMIN only)
 router.put(
   "/:id",
+  authenticate,
+  authorize('ADMIN'),
   validate(updateAssignmentSchema),
   assignmentController.updateAssignment
 );
 
-router.delete("/:id", assignmentController.deleteAssignment);
+// DELETE (ADMIN only)
+router.delete(
+  "/:id",
+  authenticate,
+  authorize('ADMIN'),
+  assignmentController.deleteAssignment
+);
 
 export default router;

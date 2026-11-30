@@ -3,7 +3,7 @@ import {
     UpdateInstructorInput,
     InstructorEntity,
     InstructorRepository
-} from "../domain/intructor.repository.js"
+} from "../domain/instructor.repository.js"
 import { AppError } from "../../../shared/errors/app-error.js"
 
 export class InstructorService {

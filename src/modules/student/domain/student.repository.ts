@@ -2,12 +2,14 @@ export interface CreateStudentInput{
     name : string;
     email : string;
     phone? : string; 
+    status : string
 }
 
 export interface UpdateStudentInput{
     name? : string;
     email? : string 
     phone? : string | null
+    status? : string
 }
 
 
@@ -16,6 +18,7 @@ export interface StudentEntity {
     name : string;
     email : string;
     phone : string | null;
+    status : string;
     createdAt : Date;
     updatedAt : Date;
 }

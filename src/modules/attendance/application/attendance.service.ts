@@ -2,7 +2,7 @@ import {
     AttendanceRepository,
     CreateAttendenceInput,
     AttendanceEntity
-} from "../domain/attendence.repository.js"
+} from "../domain/attendance.repository.js"
 import { AppError } from "../../../shared/errors/app-error.js"
 import { AttendanceReferenceRepository } from "../domain/attendance-reference.repository.js"
 
